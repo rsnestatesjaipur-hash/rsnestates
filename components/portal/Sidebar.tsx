@@ -6,8 +6,10 @@ import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
 import { Dispatch, SetStateAction } from "react";
 import { X } from "lucide-react";
+import { CurrentProfile } from "@/lib/auth/getCurrentProfile";
 
 import LogoutButton from "@/components/portal/LogoutButton";
+import TicketNavigationLink from "@/components/portal/TicketNavigationLink";
 
 import {
   portalNavigation,
@@ -20,12 +22,9 @@ import {
 
 interface SidebarProps {
   role: PortalRole | null;
-
+  profile: CurrentProfile | null;
   sidebarOpen: boolean;
-
-  setSidebarOpen: Dispatch<
-    SetStateAction<boolean>
-  >;
+  setSidebarOpen: Dispatch<SetStateAction<boolean>>;
 }
 
 // =====================================================
@@ -34,6 +33,7 @@ interface SidebarProps {
 
 export default function Sidebar({
   role,
+  profile,
   sidebarOpen,
   setSidebarOpen,
 }: SidebarProps) {
@@ -163,6 +163,10 @@ export default function Sidebar({
                     item.href
                   ));
 
+              if (item.href === "/portal/tickets") {
+                return <TicketNavigationLink key={item.href} href={item.href} title={item.title} Icon={Icon} active={active} onClick={() => setSidebarOpen(false)} />;
+              }
+
               return (
                 <Link
                   key={
@@ -209,24 +213,33 @@ export default function Sidebar({
             Footer
         ============================================= */}
 
-        <div className="border-t border-slate-200 p-6 dark:border-slate-800">
-          {/* Logout */}
+        <div className="border-t border-slate-200 p-5 dark:border-slate-800">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700 dark:bg-blue-500/15 dark:text-blue-400">
+              {(profile?.full_name || profile?.email || "U")
+                .trim()
+                .charAt(0)
+                .toUpperCase()}
+            </div>
 
-          <LogoutButton />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                {profile?.full_name || "Account"}
+              </p>
 
-          <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800">
-            <p className="font-semibold text-slate-900 dark:text-white">
-              RSN Estates
-            </p>
-
-            <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-              Property Management System
-            </p>
-
-            <div className="mt-4 rounded-xl bg-blue-600 px-3 py-2 text-center text-sm font-semibold text-white">
-              Version 1.0
+              <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                {profile?.email || ""}
+              </p>
             </div>
           </div>
+
+          <div className="mt-4">
+            <LogoutButton />
+          </div>
+
+          <p className="mt-4 text-center text-xs text-slate-400 dark:text-slate-500">
+            RSN Estates · Version 1.0
+          </p>
         </div>
       </aside>
     </>

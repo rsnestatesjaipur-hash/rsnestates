@@ -4,7 +4,9 @@ import {
   Users,
   MapPinned,
   MessageSquare,
+  LifeBuoy,
   Settings,
+  UserRound,
 } from "lucide-react";
 
 // =====================================================
@@ -62,6 +64,17 @@ export const portalNavigation: PortalNavigationItem[] = [
     ],
   },
 
+    // ===================================================
+  // My Profile
+  // ===================================================
+
+  {
+    title: "My Profile",
+    href: "/portal/profile",
+    icon: UserRound,
+    roles: ["admin", "subadmin", "user"],
+  },
+
   // ===================================================
   // Users (Admin Only)
   // ===================================================
@@ -95,14 +108,16 @@ export const portalNavigation: PortalNavigationItem[] = [
     roles: ["admin"],
   },
 
+  { title: "Support Tickets", href: "/portal/tickets", icon: LifeBuoy, roles: ["admin", "user"] },
+
   // ===================================================
-  // Settings (Admin Only)
+  // Settings (All Portal Users)
   // ===================================================
 
   {
     title: "Settings",
     href: "/portal/settings",
     icon: Settings,
-    roles: ["admin"],
+    roles: ["admin", "subadmin", "user"],
   },
 ];
