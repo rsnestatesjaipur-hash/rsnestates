@@ -61,29 +61,29 @@ export default async function PropertiesPage({
     );
   }
 
-// ===================================================
-// Property Type
-// ===================================================
+  // ===================================================
+  // Property Type
+  // ===================================================
 
-if (params.type) {
-  properties = properties.filter(
-    (property) =>
-      property.propertyType ===
-      params.type
-  );
-}
+  if (params.type) {
+    properties = properties.filter(
+      (property) =>
+        property.propertyType ===
+        params.type
+    );
+  }
 
-// ===================================================
-// Property Sub Type
-// ===================================================
+  // ===================================================
+  // Property Sub Type
+  // ===================================================
 
-if (params.subType) {
-  properties = properties.filter(
-    (property) =>
-      property.propertySubType ===
-      params.subType
-  );
-}
+  if (params.subType) {
+    properties = properties.filter(
+      (property) =>
+        property.propertySubType ===
+        params.subType
+    );
+  }
 
   // ===================================================
   // Locality
@@ -121,17 +121,25 @@ if (params.subType) {
     );
   }
 
+  if (params.bedrooms) {
+    properties = properties.filter(
+      (property) =>
+        String(property.bedrooms) ===
+        params.bedrooms
+    );
+  }
+
   // ===================================================
   // Render
   // ===================================================
 
   console.log(
-  properties.slice(0, 10).map((p) => ({
-    title: p.title,
-    bedrooms: p.bedrooms,
-    subType: p.propertySubType,
-  }))
-);
+    properties.slice(0, 10).map((p) => ({
+      title: p.title,
+      bedrooms: p.bedrooms,
+      subType: p.propertySubType,
+    }))
+  );
 
   return (
     <>

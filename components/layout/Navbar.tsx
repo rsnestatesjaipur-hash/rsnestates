@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import {
   Moon,
@@ -16,12 +16,11 @@ import ThemeToggle from "../common/ThemeToggle";
 export default function Navbar() {
   const { resolvedTheme } = useTheme();
 
-  const [mounted, setMounted] =
-    useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+    const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const logo =
     !mounted
@@ -86,7 +85,6 @@ export default function Navbar() {
                   )}
                 </>
               )}
-
               <ThemeToggle />
             </div>
 
@@ -94,14 +92,6 @@ export default function Navbar() {
             <div className="md:hidden">
               <ThemeToggle />
             </div>
-
-            {/* Login */}
-            <Link
-              href="/portal/login"
-              className="hidden rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-100 dark:border-slate-700 dark:text-white dark:hover:bg-slate-800 md:inline-flex"
-            >
-              Login
-            </Link>
 
             {/* CTA */}
             <Link

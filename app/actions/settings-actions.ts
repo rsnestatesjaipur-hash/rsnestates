@@ -2,6 +2,7 @@
 
 import { supabaseServer } from "@/lib/supabase/server";
 import { settingsSchema } from "@/lib/validations/settings";
+import { getCurrentUserRole } from "@/lib/auth/getCurrentUserRole";
 
 function parseSettingsForm(
   formData: FormData
@@ -88,6 +89,15 @@ function parseSettingsForm(
 export async function updateSettings(
   formData: FormData
 ) {
+  const role = await getCurrentUserRole();
+
+  if (role !== "admin") {
+    return {
+      success: false,
+      message: "You are not authorized to update website settings.",
+    };
+  }
+
   const parsed =
     parseSettingsForm(formData);
 

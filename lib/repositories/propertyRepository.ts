@@ -186,7 +186,10 @@ function mapProperty(property: any) {
 
 
 
-export async function getAllProperties() {
+export async function getAllProperties(
+  options: { includeUnpublished?: boolean } = {}
+) {
+  const { includeUnpublished = false } = options;
   const role =
     await getCurrentUserRole();
 
@@ -199,8 +202,11 @@ export async function getAllProperties() {
         name,
         slug
       )
-    `)
-    .eq("published", true);
+    `);
+
+  if (!includeUnpublished) {
+    query = query.eq("published", true);
+  }
 
 if (role && role !== "admin") {
   const supabase =

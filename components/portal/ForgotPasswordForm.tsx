@@ -38,7 +38,7 @@ export default function ForgotPasswordForm() {
       await supabase.auth.resetPasswordForEmail(
         email,
         {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: `${window.location.origin}/auth/callback?next=/portal/reset-password`,
         }
       );
 

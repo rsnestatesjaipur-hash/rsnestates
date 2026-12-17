@@ -38,6 +38,9 @@ const pageTitles: Record<
   "/portal/properties":
     "Properties",
 
+  "/portal/profile":
+    "My Profile",
+
   "/portal/localities":
     "Localities",
 
@@ -95,12 +98,9 @@ export default function PortalLayout({
 
         <Sidebar
           role={role}
-          sidebarOpen={
-            sidebarOpen
-          }
-          setSidebarOpen={
-            setSidebarOpen
-          }
+          profile={profile}
+          sidebarOpen={sidebarOpen}
+          setSidebarOpen={setSidebarOpen}
         />
 
         {/* ============================================
