@@ -56,7 +56,7 @@ export default function GlobalSchema() {
         `${BASE_URL}/images/logo-black.png`,
 
       telephone:
-        "+91-7014210085",
+        "+91-9887047255",
 
       email:
         "contact@rsnestates.com",

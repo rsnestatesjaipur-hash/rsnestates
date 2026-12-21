@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import LocalitySelect from "@/components/common/LocalitySelect";
 import TurnstileWidget from "@/components/common/TurnstileWidget";
 
 type EnquiryType =
@@ -135,11 +134,11 @@ setErrorMessage("❌ Something went wrong. Please try again.");
         </span>
 
         <h1 className="mt-6 text-5xl font-bold tracking-tight text-slate-900 transition-colors dark:text-white">
-          Let's Help You Find Your Perfect Property
+          Let&apos;s Help You Find Your Perfect Property
         </h1>
 
         <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600 transition-colors dark:text-slate-300">
-          Whether you're planning to buy a property,
+          Whether you&apos;re planning to buy a property,
           sell your existing property, need home loan
           assistance or simply have a general enquiry,
           our experts are here to help you at every
@@ -322,7 +321,7 @@ setErrorMessage("❌ Something went wrong. Please try again.");
             https://rsnestates.com/contact`;
 
                   window.open(
-                    `https://wa.me/917014210085?text=${encodeURIComponent(
+                    `https://wa.me/919887047255?text=${encodeURIComponent(
                       message
                     )}`,
                     "_blank"

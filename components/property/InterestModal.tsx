@@ -122,11 +122,11 @@ onClose();
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl dark:bg-slate-900">
         <div className="mb-6">
           <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
-            I'm Interested
+            I&apos;m Interested
           </h2>
 
           <p className="mt-2 text-slate-600 dark:text-slate-400">
-            Fill in your details and we'll contact you shortly.
+            Fill in your details and we&apos;ll contact you shortly.
           </p>
         </div>
 
@@ -255,7 +255,7 @@ onClose();
             https://rsnestates.com/properties/${propertySlug}`;
 
                   window.open(
-                    `https://wa.me/917014210085?text=${encodeURIComponent(
+                    `https://wa.me/919887047255?text=${encodeURIComponent(
                       message
                     )}`,
                     "_blank"

@@ -7,21 +7,17 @@ import GlobalSchema from "@/components/seo/GlobalSchema";
 
 export const metadata: Metadata = {
   title: "RSN Estates",
-
   description: "RSN Estates",
-
   icons: {
     icon: [
       {
-        url: "/images/favicon.png",
+        url: "/images/favicon.png?v=20261221",
         type: "image/png",
-        sizes: "512x512",
+        sizes: "1254x1254",
       },
     ],
-
-    shortcut: "/images/favicon.png",
-
-    apple: "/images/favicon.png",
+    shortcut: "/images/favicon.png?v=20261221",
+    apple: "/images/favicon.png?v=20261221",
   },
 };
 

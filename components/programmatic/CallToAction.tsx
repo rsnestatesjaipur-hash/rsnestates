@@ -48,7 +48,7 @@ export default function CallToAction({
             </Link>
 
             <a
-              href="tel:+917014210085"
+              href="tel:+919887047255"
               className="rounded-xl border border-white px-8 py-4 font-semibold transition hover:bg-white hover:text-blue-700"
             >
               Call Now
