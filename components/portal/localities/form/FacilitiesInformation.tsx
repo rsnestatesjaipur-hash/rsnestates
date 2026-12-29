@@ -1,13 +1,14 @@
+
 "use client";
 
 import { useFormContext } from "react-hook-form";
 
 import Card from "@/components/ui/Card";
+
 import type { LocalityFormValues } from "@/lib/validations/locality";
 
 interface FieldProps {
   title: string;
-
   name:
     | "schools"
     | "hospitals"
@@ -16,7 +17,6 @@ interface FieldProps {
     | "propertyTypes"
     | "nearbyLandmarks"
     | "searchKeywords";
-
   placeholder: string;
 }
 
@@ -43,6 +43,17 @@ function MultiLineField({
         value={value}
         placeholder={placeholder}
         onChange={(e) => {
+          setValue(
+            name,
+            e.target.value.split("\n"),
+            {
+              shouldDirty: true,
+              shouldTouch: true,
+              shouldValidate: true,
+            }
+          );
+        }}
+        onBlur={(e) => {
           const items = e.target.value
             .split("\n")
             .map((item) => item.trim())
@@ -54,7 +65,7 @@ function MultiLineField({
             shouldValidate: true,
           });
         }}
-        className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+        className="w-full resize-y rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
       />
 
       <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
@@ -70,10 +81,6 @@ export default function FacilitiesInformation() {
 
   return (
     <Card className="space-y-8 p-8">
-      {/* =====================================================
-          Header
-      ===================================================== */}
-
       <div>
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
           Facilities & Connectivity
@@ -85,10 +92,6 @@ export default function FacilitiesInformation() {
         </p>
       </div>
 
-      {/* =====================================================
-          Educational Institutions
-      ===================================================== */}
-
       <MultiLineField
         title="Schools"
         name="schools"
@@ -96,10 +99,6 @@ export default function FacilitiesInformation() {
 St. Xavier's School
 Seedling Public School`}
       />
-
-      {/* =====================================================
-          Healthcare
-      ===================================================== */}
 
       <MultiLineField
         title="Hospitals"
@@ -109,10 +108,6 @@ CK Birla Hospital
 Manipal Hospital`}
       />
 
-      {/* =====================================================
-          Shopping & Entertainment
-      ===================================================== */}
-
       <MultiLineField
         title="Shopping"
         name="shopping"
@@ -120,10 +115,6 @@ Manipal Hospital`}
 GT Central Mall
 Triton Mall`}
       />
-
-      {/* =====================================================
-          Property Types
-      ===================================================== */}
 
       <MultiLineField
         title="Property Types"
@@ -135,10 +126,6 @@ Commercial Spaces
 Builder Floors`}
       />
 
-      {/* =====================================================
-          Road Connectivity
-      ===================================================== */}
-
       <MultiLineField
         title="Connectivity"
         name="connectivity"
@@ -148,20 +135,17 @@ Jaipur Ring Road
 200 Ft. Bypass`}
       />
 
-      {/* =====================================================
-          Public Transport
-      ===================================================== */}
-
       <div className="grid gap-6 md:grid-cols-3">
         <div>
           <label className="mb-2 block text-lg font-semibold text-slate-900 dark:text-white">
             Nearest Metro
           </label>
 
-          <input
+          <textarea
             {...register("nearestMetro")}
+            rows={2}
             placeholder="Mansarovar Metro Station"
-            className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full resize-y rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
 
@@ -170,10 +154,11 @@ Jaipur Ring Road
             Nearest Railway Station
           </label>
 
-          <input
+          <textarea
             {...register("nearestRailwayStation")}
+            rows={2}
             placeholder="Jaipur Junction"
-            className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full resize-y rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
 
@@ -182,17 +167,14 @@ Jaipur Ring Road
             Nearest Airport
           </label>
 
-          <input
+          <textarea
             {...register("nearestAirport")}
+            rows={2}
             placeholder="Jaipur International Airport"
-            className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full resize-y rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
       </div>
-
-      {/* =====================================================
-          Nearby Landmarks
-      ===================================================== */}
 
       <MultiLineField
         title="Nearby Landmarks"
@@ -201,10 +183,6 @@ Jaipur Ring Road
 Jaipur Exhibition & Convention Centre
 Akshardham Temple`}
       />
-
-      {/* =====================================================
-          Search Keywords
-      ===================================================== */}
 
       <MultiLineField
         title="Search Keywords"

@@ -1,8 +1,10 @@
+
 "use client";
 
 import { useFormContext } from "react-hook-form";
 
 import Card from "@/components/ui/Card";
+
 import type { LocalityFormValues } from "@/lib/validations/locality";
 
 export default function PricingInformation() {
@@ -56,10 +58,11 @@ export default function PricingInformation() {
               {field.label}
             </label>
 
-            <input
+            <textarea
               {...register(field.name)}
+              rows={2}
               placeholder={field.placeholder}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              className="w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
 
             {errors[field.name] && (
@@ -137,10 +140,11 @@ export default function PricingInformation() {
             Rental Yield
           </label>
 
-          <input
+          <textarea
             {...register("rentalYield")}
+            rows={2}
             placeholder="Example: 3% - 4.5% annually"
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
 
           {errors.rentalYield && (
@@ -159,7 +163,7 @@ export default function PricingInformation() {
             {...register("futureGrowth")}
             rows={4}
             placeholder="Describe future infrastructure, appreciation potential and planned developments..."
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
 
           {errors.futureGrowth && (
@@ -178,7 +182,7 @@ export default function PricingInformation() {
             {...register("whyInvest")}
             rows={6}
             placeholder="Explain why buyers and investors should consider this locality..."
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
 
           {errors.whyInvest && (
