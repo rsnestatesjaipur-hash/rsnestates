@@ -13,7 +13,13 @@ export interface PortalUser {
 
   email: string;
 
+  mobile: string | null;
+
   type: "user" | "subadmin";
+
+  sellerType: "Owner" | "Broker" | null;
+
+  blocked: boolean;
 
   active: boolean;
 
@@ -70,7 +76,9 @@ export async function getAllUsers(): Promise<
     .select(`
       user_id,
       full_name,
-      email
+      email,
+      seller_type,
+      blocked
     `)
     .in("user_id", userIds);
 
@@ -78,6 +86,47 @@ export async function getAllUsers(): Promise<
     console.error(profilesError);
 
     return [];
+  }
+
+  // ===================================================
+  // Auth Users - Mobile Numbers
+  // ===================================================
+
+  const authUsersMap = new Map<
+    string,
+    string | null
+  >();
+
+  let authPage = 1;
+
+  while (true) {
+    const {
+      data: authData,
+      error: authError,
+    } = await supabaseServer.auth.admin.listUsers({
+      page: authPage,
+      perPage: 1000,
+    });
+
+    if (authError) {
+      console.error(authError);
+      return [];
+    }
+
+    for (const authUser of authData.users) {
+      authUsersMap.set(
+        authUser.id,
+        authUser.user_metadata?.mobile
+          ? String(authUser.user_metadata.mobile)
+          : null
+      );
+    }
+
+    if (authData.users.length < 1000) {
+      break;
+    }
+
+    authPage++;
   }
 
   // ===================================================
@@ -191,10 +240,21 @@ export async function getAllUsers(): Promise<
         email:
           profile?.email ?? "",
 
+        mobile:
+          authUsersMap.get(user.user_id) ?? null,
+
         type:
           role === "subadmin"
             ? "subadmin"
             : "user",
+
+        sellerType:
+          profile?.seller_type === "Owner" ||
+          profile?.seller_type === "Broker"
+            ? profile.seller_type
+            : null,
+
+        blocked: profile?.blocked ?? false,
 
         active: user.active,
 
@@ -209,4 +269,24 @@ export async function getAllUsers(): Promise<
               ) ?? 0,
       };
     });
+}
+
+// =====================================================
+// Get User By ID
+// =====================================================
+
+export async function getUserById(
+  userId: string
+): Promise<PortalUser | null> {
+  if (!userId) {
+    return null;
+  }
+
+  const users = await getAllUsers();
+
+  return (
+    users.find(
+      (user) => user.userId === userId
+    ) ?? null
+  );
 }

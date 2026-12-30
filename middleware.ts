@@ -13,7 +13,7 @@ export async function middleware(
   // Response
   // =====================================================
 
-  let response = NextResponse.next({
+  const response = NextResponse.next({
     request,
   });
 
@@ -131,11 +131,14 @@ export async function middleware(
     .maybeSingle();
 
   if (
-    roleData?.active
+    roleData?.active &&
+    (
+      roleData.role === "admin" ||
+      roleData.role === "subadmin"
+    )
   ) {
     if (
-      roleData.role ===
-      "subadmin"
+      roleData.role === "subadmin"
     ) {
       const allowed =
         pathname ===
@@ -182,12 +185,19 @@ console.log("Middleware Error:", profileError);
   ) {
     await supabase.auth.signOut();
 
-    return NextResponse.redirect(
-      new URL(
-        "/portal/login",
-        request.url
-      )
+    const loginUrl = new URL(
+      "/portal/login",
+      request.url
     );
+
+    if (profile?.blocked) {
+      loginUrl.searchParams.set(
+        "reason",
+        "blocked"
+      );
+    }
+
+    return NextResponse.redirect(loginUrl);
   }
 
   // =====================================================
