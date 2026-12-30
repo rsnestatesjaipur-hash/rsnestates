@@ -1,9 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
-import {
-  getAllBlogSlugs,
-} from "@/content/blogs";
+import { getAllBlogSlugs } from "@/content/blogs";
 
 const BASE_URL = "https://www.rsnestates.com";
 
@@ -18,11 +16,9 @@ interface PageProps {
 // =====================================================
 
 export async function generateStaticParams() {
-  return getAllBlogSlugs().map(
-    (slug) => ({
-      slug,
-    })
-  );
+  return getAllBlogSlugs().map((slug) => ({
+    slug,
+  }));
 }
 
 // =====================================================
@@ -35,18 +31,15 @@ export async function generateMetadata({
   const { slug } = await params;
 
   try {
-    const module =
-      await import(
-        `@/content/blogs/${slug}/page`
-      );
+    const blogModule = await import(
+      `@/content/blogs/${slug}/page`
+    );
 
-    const existingMetadata: Metadata =
-      module.metadata ?? {
-        title: "RSN Estates Blog",
-      };
+    const existingMetadata: Metadata = blogModule.metadata ?? {
+      title: "RSN Estates Blog",
+    };
 
-    const canonicalUrl =
-      `${BASE_URL}/blogs/${slug}`;
+    const canonicalUrl = `${BASE_URL}/blogs/${slug}`;
 
     return {
       ...existingMetadata,
@@ -97,25 +90,15 @@ export default async function BlogPage({
 }: PageProps) {
   const { slug } = await params;
 
-  if (
-    !getAllBlogSlugs().includes(
-      slug
-    )
-  ) {
+  if (!getAllBlogSlugs().includes(slug)) {
     notFound();
   }
 
-  try {
-    const module =
-      await import(
-        `@/content/blogs/${slug}/page`
-      );
+  const blogModule = await import(
+    `@/content/blogs/${slug}/page`
+  );
 
-    const Blog =
-      module.default;
+  const Blog = blogModule.default;
 
-    return <Blog />;
-  } catch {
-    notFound();
-  }
+  return <Blog />;
 }

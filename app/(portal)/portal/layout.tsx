@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { redirect } from "next/navigation";
 
 import PortalLayout from "@/components/portal/PortalLayout";
 
@@ -25,6 +26,11 @@ export default async function Layout({
       getCurrentUserRole(),
       getCurrentProfile(),
     ]);
+
+  // Block unauthenticated and blocked users from the portal.
+  if (!role) {
+    redirect("/portal/login");
+  }
 
   return (
     <PortalLayout

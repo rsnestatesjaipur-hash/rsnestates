@@ -2,20 +2,16 @@ import type { Metadata } from "next";
 
 import BlogCard from "@/components/blog/BlogCard";
 
-import {
-  getAllBlogSlugs,
-} from "@/content/blogs";
+import { getAllBlogSlugs } from "@/content/blogs";
 
 export const metadata: Metadata = {
-  title:
-    "Real Estate Blog | RSN Estates",
+  title: "Real Estate Blog | RSN Estates",
 
   description:
     "Explore expert real estate guides, buying tips, Jaipur locality insights and investment advice.",
 
   alternates: {
-    canonical:
-      "https://rsnestates.com/blogs",
+    canonical: "https://rsnestates.com/blogs",
   },
 };
 
@@ -24,21 +20,19 @@ export default async function BlogsPage() {
      Load Blogs Dynamically
      ===================================================== */
 
-  const slugs =
-    getAllBlogSlugs();
+  const slugs = getAllBlogSlugs();
 
   const publishedBlogs = [];
 
   for (const slug of slugs) {
     try {
-      const module =
-        await import(
-          `@/content/blogs/${slug}/page`
-        );
+      const blogModule = await import(
+        `@/content/blogs/${slug}/page`
+      );
 
       const meta =
-        module.blogMetadata ??
-        module.metadata;
+        blogModule.blogMetadata ??
+        blogModule.metadata;
 
       if (!meta) {
         continue;
@@ -47,41 +41,26 @@ export default async function BlogsPage() {
       publishedBlogs.push({
         slug,
 
-        title:
-          meta.title ??
-          "Untitled Blog",
+        title: meta.title ?? "Untitled Blog",
 
-        description:
-          meta.description ??
-          "",
+        description: meta.description ?? "",
 
         excerpt:
           meta.excerpt ??
           meta.description ??
           "",
 
-        featuredImage:
-          `/images/blogs/${slug}.webp`,
+        featuredImage: `/images/blogs/${slug}.webp`,
 
-        featuredImageAlt:
-          meta.title ??
-          "",
+        featuredImageAlt: meta.title ?? "",
 
-        category:
-          meta.category ??
-          "Real Estate",
+        category: meta.category ?? "Real Estate",
 
-        publishedAt:
-          meta.publishedAt ??
-          "",
+        publishedAt: meta.publishedAt ?? "",
 
-        readTime:
-          meta.readTime ??
-          "",
+        readTime: meta.readTime ?? "",
 
-        published:
-          meta.published ??
-          true,
+        published: meta.published ?? true,
       });
     } catch {
       // Ignore invalid blog folders
@@ -90,12 +69,8 @@ export default async function BlogsPage() {
 
   publishedBlogs.sort(
     (a, b) =>
-      new Date(
-        b.publishedAt
-      ).getTime() -
-      new Date(
-        a.publishedAt
-      ).getTime()
+      new Date(b.publishedAt).getTime() -
+      new Date(a.publishedAt).getTime()
   );
 
   return (
@@ -114,7 +89,7 @@ export default async function BlogsPage() {
             <h1 className="mt-8 text-5xl font-black tracking-tight text-slate-900 dark:text-white md:text-6xl">
               Real Estate
               <br />
-              Insights & Guides
+              Insights &amp; Guides
             </h1>
 
             <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-400">
@@ -134,8 +109,7 @@ export default async function BlogsPage() {
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-6">
-          {publishedBlogs.length ===
-          0 ? (
+          {publishedBlogs.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-slate-300 py-20 text-center dark:border-slate-700">
               <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
                 No Blogs Published Yet
@@ -148,14 +122,12 @@ export default async function BlogsPage() {
             </div>
           ) : (
             <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-              {publishedBlogs.map(
-                (blog) => (
-                  <BlogCard
-                    key={blog.slug}
-                    blog={blog}
-                  />
-                )
-              )}
+              {publishedBlogs.map((blog) => (
+                <BlogCard
+                  key={blog.slug}
+                  blog={blog}
+                />
+              ))}
             </div>
           )}
         </div>

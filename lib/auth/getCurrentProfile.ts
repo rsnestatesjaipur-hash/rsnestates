@@ -1,4 +1,3 @@
-
 import { createAuthClient } from "@/lib/supabase/auth-server";
 
 // =====================================================
@@ -11,6 +10,7 @@ export interface CurrentProfile {
   plan: string | null;
   mobile: string | null;
   address: string | null;
+  seller_type: "Owner" | "Broker" | null;
 }
 
 export async function getCurrentProfile(): Promise<CurrentProfile | null> {
@@ -26,7 +26,7 @@ export async function getCurrentProfile(): Promise<CurrentProfile | null> {
 
   const { data } = await supabase
     .from("profiles")
-    .select("full_name,email,plan")
+    .select("full_name,email,plan,seller_type")
     .eq("user_id", user.id)
     .maybeSingle();
 
@@ -36,5 +36,9 @@ export async function getCurrentProfile(): Promise<CurrentProfile | null> {
     plan: data?.plan ?? null,
     mobile: user.user_metadata?.mobile ?? null,
     address: user.user_metadata?.address ?? null,
+    seller_type:
+      data?.seller_type === "Owner" || data?.seller_type === "Broker"
+        ? data.seller_type
+        : null,
   };
 }

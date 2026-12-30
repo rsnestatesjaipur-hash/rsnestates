@@ -35,7 +35,7 @@ export default function ItemListSchema({ properties }: ItemListSchemaProps) {
     <script
       id="item-list-schema"
       type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
+       
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
   );

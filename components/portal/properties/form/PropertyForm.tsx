@@ -297,6 +297,7 @@ const gatedCommunity =
       )}
         className="space-y-8"
       >
+
           <SpecificationInformation />
 
           <LocationInformation

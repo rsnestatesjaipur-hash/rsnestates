@@ -14,6 +14,9 @@ function mapProperty(property: any) {
 
     propertyType: property.property_type,
 
+    sellerType:
+      property.seller_type ?? undefined,
+
     commercialType:
     property.commercial_type ?? "",
 

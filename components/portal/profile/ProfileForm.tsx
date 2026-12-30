@@ -122,6 +122,40 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
           </div>
 
           <div className="md:col-span-2">
+            <label className="mb-3 block text-sm font-semibold text-slate-700 dark:text-slate-300">
+              I am listing properties as <span className="text-red-500">*</span>
+            </label>
+
+            <div className="grid grid-cols-2 gap-4">
+              {(["Owner", "Broker"] as const).map((type) => (
+                <label
+                  key={type}
+                  className={`flex cursor-pointer items-center justify-center gap-3 rounded-xl border p-4 transition ${
+                    profile.seller_type === type
+                      ? "border-blue-600 bg-blue-50 text-blue-700 ring-2 ring-blue-100 dark:border-blue-500 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-900/40"
+                      : "border-slate-300 bg-white text-slate-700 hover:border-blue-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="sellerType"
+                    value={type}
+                    defaultChecked={profile.seller_type === type}
+                    required
+                    className="h-4 w-4 accent-blue-600"
+                  />
+                  <span className="font-semibold">{type}</span>
+                </label>
+              ))}
+            </div>
+
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              Select whether you are listing properties as an Owner or a Broker.
+              This selection will apply to your property listings.
+            </p>
+          </div>
+
+          <div className="md:col-span-2">
             <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
               Address
             </label>

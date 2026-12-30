@@ -8,6 +8,14 @@ export async function updateCurrentProfile(formData: FormData) {
   const fullName = String(formData.get("fullName") ?? "").trim();
   const mobile = String(formData.get("mobile") ?? "").trim();
   const address = String(formData.get("address") ?? "").trim();
+  const sellerType = String(formData.get("sellerType") ?? "").trim();
+
+  if (sellerType !== "Owner" && sellerType !== "Broker") {
+    return {
+      success: false,
+      message: "Please select whether you are an Owner or Broker.",
+    };
+  }
 
   if (fullName.length < 2 || fullName.length > 100) {
     return {
@@ -48,6 +56,7 @@ export async function updateCurrentProfile(formData: FormData) {
     .from("profiles")
     .update({
       full_name: fullName,
+      seller_type: sellerType,
     })
     .eq("user_id", user.id);
 

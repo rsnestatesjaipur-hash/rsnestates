@@ -25,7 +25,7 @@ export default function FaqSchema({ faqs }: FaqSchemaProps) {
     <script
       id="faq-schema"
       type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
+       
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
   );

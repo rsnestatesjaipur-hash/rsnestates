@@ -44,7 +44,7 @@ export default function WhyInvest({
       </h2>
 
       <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
-        Discover why {locality.name} is considered one of Jaipur's preferred
+        Discover why {locality.name} is considered one of Jaipur&apos;s preferred
         destinations for homebuyers, investors and businesses.
       </p>
 

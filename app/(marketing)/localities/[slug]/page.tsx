@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -47,15 +48,13 @@ export async function generateMetadata({
     };
   }
 
-  const title =
-    `Property in ${locality.name}, Jaipur | RSN Estates`;
+  const title = `Property in ${locality.name}, Jaipur | RSN Estates`;
 
   const description =
     locality.description?.trim()?.slice(0, 160) ||
     `Explore properties for sale in ${locality.name}, Jaipur. View available properties, locality information, price trends, connectivity and investment opportunities with RSN Estates.`;
 
-  const canonicalUrl =
-    `${BASE_URL}/localities/${locality.slug}`;
+  const canonicalUrl = `${BASE_URL}/localities/${locality.slug}`;
 
   const image = locality.heroImage || undefined;
 
@@ -122,30 +121,19 @@ export default async function LocalityPage({
     notFound();
   }
 
-  const properties =
-    (await getAllProperties()) ?? [];
+  const properties = (await getAllProperties()) ?? [];
 
-  const localityProperties =
-    properties.filter(
-      (property: any) =>
-        (property.locality ?? "")
-          .toLowerCase()
-          .trim() ===
-        locality.name
-          .toLowerCase()
-          .trim()
-    );
+  const localityProperties = properties.filter(
+    (property) =>
+      (property.locality ?? "").toLowerCase().trim() ===
+      locality.name.toLowerCase().trim(),
+  );
 
   const propertyTypes = [
-    ...new Set(
-      localityProperties.map(
-        (property) => property.propertyType
-      )
-    ),
+    ...new Set(localityProperties.map((property) => property.propertyType)),
   ].join(", ");
 
-  const city =
-    localityProperties[0]?.city ?? "Jaipur";
+  const city = localityProperties[0]?.city ?? "Jaipur";
 
   return (
     <>
@@ -305,9 +293,7 @@ export default async function LocalityPage({
 
         <WhyInvest locality={locality} />
 
-        <LocalityFAQ
-          localityName={locality.name}
-        />
+        <LocalityFAQ localityName={locality.name} />
 
         <section className="mt-20">
           <h2 className="mb-8 text-4xl font-bold text-slate-900 dark:text-white">
@@ -317,10 +303,7 @@ export default async function LocalityPage({
           {localityProperties.length > 0 ? (
             <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
               {localityProperties.map((property) => (
-                <PropertyCard
-                  key={property.id}
-                  property={property}
-                />
+                <PropertyCard key={property.id} property={property} />
               ))}
             </div>
           ) : (
