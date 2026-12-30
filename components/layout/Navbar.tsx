@@ -93,7 +93,15 @@ export default function Navbar() {
               <ThemeToggle />
             </div>
 
-            {/* CTA */}
+            {/* Sign In */}
+            <Link
+              href="/portal/login"
+              className="rounded-lg border border-blue-600 px-3 py-2 text-xs font-semibold whitespace-nowrap text-blue-600 transition hover:bg-blue-50 dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-500/10 md:rounded-xl md:px-4 md:py-2 md:text-sm"
+            >
+              Sign In
+            </Link>
+
+            {/* Post FREE */}
             <Link
               href="/portal/properties/new"
               className="rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold whitespace-nowrap text-slate-900 transition hover:bg-amber-400 md:rounded-xl md:px-4 md:py-2 md:text-sm"

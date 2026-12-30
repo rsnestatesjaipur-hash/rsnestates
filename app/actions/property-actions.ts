@@ -135,6 +135,8 @@ slug: await generatePropertySlug(
   property_type:
     parsed.data.propertyType,
 
+  seller_type: null,
+
   metatitle:
     generatedMetaTitle,
 
@@ -234,7 +236,7 @@ return propertySchema.safeParse({
     formData.get("propertyType")
   ),
 
-transactionType: String(
+  transactionType: String(
   formData.get("transactionType") ??
     "Sell"
 ) as
@@ -507,26 +509,58 @@ if (!user) {
 // Get Profile
 // =====================================================
 
-const role =
-  await getCurrentUserRole();
+  const role =
+    await getCurrentUserRole();
 
-let ownerId: string | null =
-  null;
-
-if (role === "user") {
   const {
     data: profile,
+    error: profileError,
   } = await supabaseServer
     .from("profiles")
-    .select("id")
+    .select("id,full_name,seller_type")
     .eq("user_id", user.id)
-    .single();
+    .maybeSingle();
 
-  ownerId =
-    profile?.id ?? null;
-}
+  if (profileError || !profile) {
+    return {
+      success: false,
+      message: "Unable to load your profile. Please try again.",
+    };
+  }
 
-const payload = await buildPayload(parsed);
+  const fullName = (
+    profile.full_name ??
+    user.user_metadata?.full_name ??
+    ""
+  ).trim();
+
+  const mobile = String(
+    user.user_metadata?.mobile ?? ""
+  ).trim();
+
+  if (
+    fullName.length < 2 ||
+    !mobile ||
+    (
+      profile.seller_type !== "Owner" &&
+      profile.seller_type !== "Broker"
+    )
+  ) {
+    return {
+      success: false,
+      message: "Please complete your profile",
+    };
+  }
+
+  let ownerId: string | null = null;
+
+  if (role === "user") {
+    ownerId = profile.id ?? null;
+  }
+
+  const payload = await buildPayload(parsed);
+
+  payload.seller_type = profile.seller_type;
 
 payload.created_by = user.id;
 
@@ -639,6 +673,7 @@ if (role !== "admin") {
 const {
   created_by,
   owner_id,
+  seller_type,
   ...updatePayload
 } = payload;
 
@@ -700,5 +735,62 @@ export async function deleteProperty(
 
   return {
     success: true,
+  };
+}
+
+// =====================================================
+// Check Current User Profile Completion
+// =====================================================
+
+export async function checkPropertyProfileCompletion() {
+  const supabase = await createAuthClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return {
+      success: false,
+      message: "Please log in to continue.",
+    };
+  }
+
+  const { data: profile, error } = await supabaseServer
+    .from("profiles")
+    .select("full_name,seller_type")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error || !profile) {
+    return {
+      success: false,
+      message: "Unable to verify your profile. Please try again.",
+    };
+  }
+
+  const fullName = (
+    profile.full_name ??
+    user.user_metadata?.full_name ??
+    ""
+  ).trim();
+
+  const mobile = String(
+    user.user_metadata?.mobile ?? ""
+  ).trim();
+
+  const isComplete =
+    fullName.length >= 2 &&
+    mobile.length > 0 &&
+    (
+      profile.seller_type === "Owner" ||
+      profile.seller_type === "Broker"
+    );
+
+  return {
+    success: isComplete,
+    message: isComplete
+      ? ""
+      : "Please complete your profile",
   };
 }

@@ -1,11 +1,13 @@
-import Card from "@/components/ui/Card";
 
+import Card from "@/components/ui/Card";
 import { getCurrentUserRole } from "@/lib/auth/getCurrentUserRole";
 import { getAllLocalities } from "@/lib/repositories/localityRepository";
 import { getAllProperties } from "@/lib/repositories/propertyRepository";
 import Link from "next/link";
+import Image from "next/image";
 import { Plus, Building2, ImageOff, Pencil } from "lucide-react";
 import { getCurrentProfile } from "@/lib/auth/getCurrentProfile";
+import AddPropertyButton from "@/components/portal/properties/AddPropertyButton";
 
 // =====================================================
 // Dashboard
@@ -29,15 +31,15 @@ export default async function DashboardPage() {
 
   if (role === "user") {
     const publishedProperties = properties.filter(
-      (property) => property.published
+      (property) => property.published,
     ).length;
 
     const draftProperties = properties.filter(
-      (property) => !property.published
+      (property) => !property.published,
     ).length;
 
     const featuredProperties = properties.filter(
-      (property) => property.featured
+      (property) => property.featured,
     ).length;
 
     const recentProperties = properties.slice(0, 5);
@@ -60,13 +62,9 @@ export default async function DashboardPage() {
             </p>
           </div>
 
-          <Link
-            href="/portal/properties/new"
+          <AddPropertyButton
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700"
-          >
-            <Plus size={19} />
-            Add Property
-          </Link>
+          />
         </div>
 
         {/* Statistics */}
@@ -77,25 +75,29 @@ export default async function DashboardPage() {
               label: "My Properties",
               value: properties.length,
               icon: Building2,
-              color: "bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
+              color:
+                "bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
             },
             {
               label: "Published",
               value: publishedProperties,
               icon: Building2,
-              color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
+              color:
+                "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
             },
             {
               label: "Drafts",
               value: draftProperties,
               icon: Pencil,
-              color: "bg-amber-100 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
+              color:
+                "bg-amber-100 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
             },
             {
               label: "Featured",
               value: featuredProperties,
               icon: ImageOff,
-              color: "bg-purple-100 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400",
+              color:
+                "bg-purple-100 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400",
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -113,7 +115,9 @@ export default async function DashboardPage() {
                     </h2>
                   </div>
 
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.color}`}>
+                  <div
+                    className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.color}`}
+                  >
                     <Icon size={23} />
                   </div>
                 </div>
@@ -159,13 +163,12 @@ export default async function DashboardPage() {
                 Add your first property to get started.
               </p>
 
-              <Link
-                href="/portal/properties/new"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-              >
-                <Plus size={17} />
-                Add Property
-              </Link>
+              <div className="mt-5 flex justify-center">
+                <AddPropertyButton
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                  iconSize={17}
+                />
+              </div>
             </div>
           ) : (
             <div className="divide-y divide-slate-200 dark:divide-slate-700">
@@ -174,12 +177,14 @@ export default async function DashboardPage() {
                   key={property.id}
                   className="flex flex-col gap-4 p-5 transition hover:bg-slate-50 dark:hover:bg-slate-800/50 sm:flex-row sm:items-center"
                 >
-                  <div className="h-20 w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 sm:w-28 sm:shrink-0">
+                  <div className="relative h-20 w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 sm:w-28 sm:shrink-0">
                     {property.featuredImage ? (
-                      <img
+                      <Image
                         src={property.featuredImage}
                         alt={property.title}
-                        className="h-full w-full object-cover"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 112px"
+                        className="object-cover"
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center">
@@ -234,104 +239,93 @@ export default async function DashboardPage() {
   // Admin / Sub-Admin Dashboard
   // ===================================================
 
-  const localities =
-    (await getAllLocalities()) ?? [];
+  const localities = (await getAllLocalities()) ?? [];
 
-  const featuredProperties =
-    properties.filter(
-      (property) => property.featured
-    ).length;
+  const featuredProperties = properties.filter(
+    (property) => property.featured,
+  ).length;
 
-return (
-  <div className="space-y-6">
-    {/* =========================================
-        Statistics
-    ========================================= */}
-
-    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+  return (
+    <div className="space-y-6">
       {/* =========================================
-          Total Properties
+          Statistics
       ========================================= */}
 
-      <Card className="p-6">
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Total Properties
-        </p>
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {/* Total Properties */}
 
-        <h2 className="mt-2 text-4xl font-bold text-slate-900 dark:text-white">
-          {properties.length}
-        </h2>
-      </Card>
+        <Card className="p-6">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Total Properties
+          </p>
 
-      {/* =========================================
-          Featured Properties
-      ========================================= */}
+          <h2 className="mt-2 text-4xl font-bold text-slate-900 dark:text-white">
+            {properties.length}
+          </h2>
+        </Card>
 
-      <Card className="p-6">
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Featured Properties
-        </p>
+        {/* Featured Properties */}
 
-        <h2 className="mt-2 text-4xl font-bold text-slate-900 dark:text-white">
-          {featuredProperties}
-        </h2>
-      </Card>
+        <Card className="p-6">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Featured Properties
+          </p>
 
-      {/* =========================================
-          Published Localities
-      ========================================= */}
+          <h2 className="mt-2 text-4xl font-bold text-slate-900 dark:text-white">
+            {featuredProperties}
+          </h2>
+        </Card>
 
-      <Card className="p-6">
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Published Localities
-        </p>
+        {/* Published Localities */}
 
-        <h2 className="mt-2 text-4xl font-bold text-slate-900 dark:text-white">
-          {localities.length}
-        </h2>
-      </Card>
+        <Card className="p-6">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Published Localities
+          </p>
 
-      {/* =========================================
-          Total Inventory
-      ========================================= */}
+          <h2 className="mt-2 text-4xl font-bold text-slate-900 dark:text-white">
+            {localities.length}
+          </h2>
+        </Card>
 
-      <Card className="p-6">
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Total Inventory
-        </p>
+        {/* Total Inventory */}
 
-        <h2 className="mt-2 text-4xl font-bold text-slate-900 dark:text-white">
-          {properties.length}
-        </h2>
-      </Card>
-    </div>
+        <Card className="p-6">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Total Inventory
+          </p>
 
-    {/* =========================================
-        Admin Tools
-    ========================================= */}
+          <h2 className="mt-2 text-4xl font-bold text-slate-900 dark:text-white">
+            {properties.length}
+          </h2>
+        </Card>
+      </div>
 
-    {role === "admin" && (
-      <Card className="p-6">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
-              🤖 Demo Property Generator
-            </h2>
+      {/* Admin Tools */}
 
-            <p className="mt-2 text-slate-600 dark:text-slate-400">
-              Generate realistic demo properties for testing, development and SEO validation.
-            </p>
+      {role === "admin" && (
+        <Card className="p-6">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+                🤖 Demo Property Generator
+              </h2>
+
+              <p className="mt-2 text-slate-600 dark:text-slate-400">
+                Generate realistic demo properties for testing, development and
+                SEO validation.
+              </p>
+            </div>
+
+            <Link
+              href="/portal/demo-generator"
+              className="inline-flex items-center justify-center rounded-xl bg-amber-500 px-6 py-3 font-semibold text-slate-900 transition hover:bg-amber-400"
+            >
+              Open Generator →
+            </Link>
           </div>
-
-          <a
-            href="/portal/demo-generator"
-            className="inline-flex items-center justify-center rounded-xl bg-amber-500 px-6 py-3 font-semibold text-slate-900 transition hover:bg-amber-400"
-          >
-            Open Generator →
-          </a>
-        </div>
-      </Card>
-    )}
-  </div>
-);
+        </Card>
+      )}
+    </div>
+  );
 }
