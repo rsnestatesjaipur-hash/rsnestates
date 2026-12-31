@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import GlobalSchema from "@/components/seo/GlobalSchema";
+import ScrollToTop from "@/components/common/ScrollToTop";
 
 export const metadata: Metadata = {
   title: "RSN Estates",
@@ -33,6 +34,8 @@ export default function RootLayout({
 
         <ThemeProvider>
           {children}
+
+          <ScrollToTop />
 
           <Toaster
             richColors
